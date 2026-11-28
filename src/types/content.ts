@@ -5,16 +5,19 @@ export interface Question {
   summary: string;
   english: string;
   reference: string;
+  referenceUrl?: string;
   quote: string;
   quote_fa: string;
-  status: string;
   explanation: string;
   method: string;
 }
+
 export interface Topic {
-  id: 'big-data' | 'networks';
+  id: string;
+  courseId: string;
   title: string;
   englishTitle: string;
+  sessionLabel: string;
   description: string;
   count: number;
   questions: Question[];

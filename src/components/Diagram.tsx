@@ -505,6 +505,143 @@ function InfluencerAnalysis({ marker }: { marker: string }) {
   </>;
 }
 
+
+const additionalDiagrams: Record<string, { nodes: DiagramNode[]; note: string }> = {
+  'cps-1': { nodes: [
+    { label: 'فرایند فیزیکی', sub: 'Layer 1 · Elevator', tone: 'a' },
+    { label: 'حسگر و عملگر', sub: 'Layer 2 · I/O', tone: 'b' },
+    { label: 'کنترل بلادرنگ', sub: 'Layer 3 · Control', tone: 'c' },
+    { label: 'داده و تحلیل', sub: 'Layer 4 · Data', tone: 'a' },
+  ], note: 'تقسیم‌بندی چهارلایه آموزشی؛ نه یک استاندارد یگانه برای همه CPSها' },
+  'cps-2': { nodes: [
+    { label: 'داده حسگر', sub: 'Measurement', tone: 'a' },
+    { label: 'تحلیل و تصمیم', sub: 'Information', tone: 'c' },
+    { label: 'کنترل‌گر محلی', sub: 'Safety checks', tone: 'b' },
+    { label: 'عملگر فیزیکی', sub: 'Actuation', tone: 'a' },
+  ], note: 'بازگشت اطلاعات/فرمان با انتقال انرژی فیزیکی یکسان نیست' },
+  'cps-3': { nodes: [
+    { label: 'پیشگیری', sub: 'Prevention', tone: 'a' },
+    { label: 'تشخیص', sub: 'Detection', tone: 'b' },
+    { label: 'تحمل خطا', sub: 'Fault tolerance', tone: 'c' },
+    { label: 'بازیابی', sub: 'Recovery', tone: 'a' },
+  ], note: 'تاب‌آوری از طراحی تا بازیابی و یادگیری پس از رخداد ادامه دارد' },
+  'cps-4': { nodes: [
+    { label: 'خطای مالی', sub: 'Accounting', tone: 'a' },
+    { label: 'ممیزی و اصلاح', sub: 'Review / correction', tone: 'b' },
+    { label: 'خطای پروازی', sub: 'Flight control', tone: 'c' },
+    { label: 'ایمنی حیاتی', sub: 'Safety assurance', tone: 'a' },
+  ], note: 'شدت پیامد، زمان واکنش و امکان اصلاح، سطح اطمینان‌بخشی را تعیین می‌کند' },
+  'cps-5': { nodes: [
+    { label: 'محاسبات', sub: 'Software', tone: 'a' },
+    { label: 'فرایند فیزیکی', sub: 'Physical process', tone: 'b' },
+    { label: 'حس و عمل', sub: 'Sensing / actuation', tone: 'c' },
+    { label: 'تعامل یکپارچه', sub: 'CPS', tone: 'a' },
+  ], note: 'نرم‌افزار صرف، بدون تعامل معنادار با فرایند فیزیکی، به‌تنهایی CPS نیست' },
+  'cps-6': { nodes: [
+    { label: 'تأخیر شبکه', sub: 'Stale data', tone: 'c' },
+    { label: 'اعتبارسنجی زمان', sub: 'Age / timeout', tone: 'a' },
+    { label: 'کنترل محلی', sub: 'On-board control', tone: 'b' },
+    { label: 'حالت ایمن', sub: 'Degraded mode', tone: 'a' },
+  ], note: 'سلامت کنترل‌گر به‌تنهایی سلامت کل سامانه را تضمین نمی‌کند' },
+  'cps-7': { nodes: [
+    { label: 'اندازه‌گیری', sub: 'Sensor', tone: 'a' },
+    { label: 'مدل فیزیکی', sub: 'Mass / energy', tone: 'b' },
+    { label: 'باقیمانده مدل', sub: 'Residual', tone: 'c' },
+    { label: 'هشدار و ایمن‌سازی', sub: 'Alarm / safe state', tone: 'a' },
+  ], note: 'مقایسه اندازه‌گیری با قیود فیزیکی و عدم‌قطعیت مدل' },
+  'rm-1': { nodes: [
+    { label: 'حوزه علاقه', sub: 'Broad interest', tone: 'a' },
+    { label: 'موضوع محدود', sub: 'Focused topic', tone: 'b' },
+    { label: 'مرور منابع', sub: 'Literature gap', tone: 'c' },
+    { label: 'بیان مسئله', sub: 'Problem', tone: 'a' },
+    { label: 'پرسش پژوهش', sub: 'Research question', tone: 'b' },
+  ], note: 'مسئله باید مهم، مستند، محدود و با روش علمی قابل بررسی باشد' },
+  'bd2-1': { nodes: [
+    { label: 'ورود داده', sub: 'Ingestion', tone: 'a' },
+    { label: 'پردازش موازی', sub: 'Compute', tone: 'b' },
+    { label: 'شبکه و حافظه', sub: 'I/O bottlenecks', tone: 'c' },
+    { label: 'پایش کارایی', sub: 'p95 / p99', tone: 'a' },
+  ], note: 'گلوگاه را اندازه بگیرید؛ سپس بخش واقعیِ محدودکننده را بهینه کنید' },
+  'bd2-2': { nodes: [
+    { label: 'زیرساخت داخلی', sub: 'On-premises', tone: 'a' },
+    { label: 'منابع ابری', sub: 'Elastic cloud', tone: 'b' },
+    { label: 'اثبات مفهوم', sub: 'PoC / workload', tone: 'c' },
+    { label: 'هزینه و ریسک', sub: 'Governance', tone: 'a' },
+  ], note: 'سرعت راه‌اندازی و کشسانی را با هزینه کل و حاکمیت داده بسنجید' },
+  'bd2-3': { nodes: [
+    { label: 'داده خام', sub: 'Immutable layer', tone: 'a' },
+    { label: 'اعتبارسنجی', sub: 'Rules / profiling', tone: 'b' },
+    { label: 'پاک‌سازی', sub: 'Correct / quarantine', tone: 'c' },
+    { label: 'کیفیت و ردیابی', sub: 'Lineage', tone: 'a' },
+  ], note: 'تغییرات باید قابل ردیابی باشند؛ داده پرت را بی‌دلیل حذف نکنید' },
+  'sn2-1': { nodes: [
+    { label: 'بازیابی', sub: 'Retrieval', tone: 'a' },
+    { label: 'نامزدها', sub: 'Candidates', tone: 'b' },
+    { label: 'رتبه‌بندی', sub: 'Ranking model', tone: 'c' },
+    { label: 'توضیح و لاگ', sub: 'Explainability', tone: 'a' },
+  ], note: 'معماری چندمرحله‌ای، بودجه تأخیر و ثبت علت تصمیم' },
+  'sn2-2': { nodes: [
+    { label: 'متن و تصویر', sub: 'Multimodal input', tone: 'a' },
+    { label: 'منبع و گراف', sub: 'Context', tone: 'b' },
+    { label: 'ادغام مدل', sub: 'Fusion', tone: 'c' },
+    { label: 'امتیاز و بررسی', sub: 'Human review', tone: 'a' },
+  ], note: 'مدل، ریسک را برآورد می‌کند؛ راستی‌آزمایی انسانی همچنان مهم است' },
+  'sn2-3': { nodes: [
+    { label: 'ویژگی گره', sub: 'Node features', tone: 'a' },
+    { label: 'پیام همسایه', sub: 'Message passing', tone: 'b' },
+    { label: 'تجمیع', sub: 'Aggregation', tone: 'c' },
+    { label: 'نمایش گره', sub: 'Embedding', tone: 'a' },
+  ], note: 'ساختار رابطه‌ای در فرایند یادگیری حفظ می‌شود' },
+  'sn2-4': { nodes: [
+    { label: 'داده محلی', sub: 'On device', tone: 'a' },
+    { label: 'آموزش محلی', sub: 'Local training', tone: 'b' },
+    { label: 'تجمیع امن', sub: 'Secure aggregation', tone: 'c' },
+    { label: 'مدل سراسری', sub: 'Global model', tone: 'a' },
+  ], note: 'داده خام محلی می‌ماند؛ به‌روزرسانی‌ها نیز باید محافظت شوند' },
+  'sn2-5': { nodes: [
+    { label: 'رفتار همسایه‌ها', sub: 'Social exposure', tone: 'a' },
+    { label: 'آستانه فردی', sub: 'Threshold', tone: 'b' },
+    { label: 'پذیرش رفتار', sub: 'Adoption', tone: 'c' },
+    { label: 'آبشار انتشار', sub: 'Cascade', tone: 'a' },
+  ], note: 'توزیع آستانه‌ها و توپولوژی شبکه بر نتیجه انتشار اثر می‌گذارند' },
+  'sn2-6': { nodes: [
+    { label: 'حاکمیت ریسک', sub: 'Govern', tone: 'a' },
+    { label: 'حفاظت', sub: 'Protect', tone: 'b' },
+    { label: 'تشخیص', sub: 'Detect', tone: 'c' },
+    { label: 'پاسخ و بازیابی', sub: 'Respond / Recover', tone: 'a' },
+  ], note: 'امنیت و حریم خصوصی باید در کل چرخه عمر سامانه دیده شوند' },
+  'sn2-7': { nodes: [
+    { label: 'رفتار و زمان', sub: 'Behavior', tone: 'a' },
+    { label: 'ساختار گراف', sub: 'Graph signals', tone: 'b' },
+    { label: 'امتیاز ریسک', sub: 'Risk score', tone: 'c' },
+    { label: 'کنترل مرحله‌ای', sub: 'Review / friction', tone: 'a' },
+  ], note: 'تشخیص چندسیگناله است؛ یک ویژگی منفرد اثبات جعلی‌بودن نیست' },
+  'sn2-8': { nodes: [
+    { label: 'داده خام محلی', sub: 'Local data', tone: 'a' },
+    { label: 'وزن و گرادیان', sub: 'Model updates', tone: 'b' },
+    { label: 'خطر استنتاج', sub: 'Leakage risk', tone: 'c' },
+    { label: 'DP و تجمیع امن', sub: 'Mitigations', tone: 'a' },
+  ], note: 'محلی‌ماندن داده خام، به‌تنهایی تضمین حریم خصوصی نیست' },
+  'sn2-9': { nodes: [
+    { label: 'تصویر اصلی', sub: 'Original input', tone: 'a' },
+    { label: 'تغییر خصمانه', sub: 'Perturbation', tone: 'c' },
+    { label: 'مدل', sub: 'Classifier', tone: 'b' },
+    { label: 'خروجی اشتباه', sub: 'Misclassification', tone: 'a' },
+  ], note: 'تغییر کوچک و هدفمند می‌تواند مرز تصمیم مدل را جابه‌جا کند' },
+};
+
+function AdditionalDiagram({ questionId, marker }: { questionId: string; marker: string }) {
+  const diagram = additionalDiagrams[questionId];
+  if (!diagram) return null;
+  const count = diagram.nodes.length;
+  const width = count === 5 ? 126 : count === 3 ? 180 : 150;
+  const gap = count === 5 ? 22.5 : count === 3 ? 90 : 40;
+  return <>
+    <Flow marker={marker} nodes={diagram.nodes} y={91} start={20} w={width} h={82} gap={gap} />
+    <text x="380" y="221" textAnchor="middle" className="diagram-note">{diagram.note}</text>
+  </>;
+}
+
 const renderers: Record<string, (marker: string) => ReactNode> = {
   'bd-1': (marker) => <BigDataLifecycle marker={marker} />,
   'bd-2': (marker) => <DescriptiveAnalytics marker={marker} />,
@@ -534,6 +671,7 @@ export default function Diagram({ question }: { question: Question }) {
   const rawId = useId();
   const marker = `diagram-arrow-${rawId.replace(/[^a-zA-Z0-9_-]/g, '')}`;
   const renderer = renderers[question.id];
+  const hasAdditional = Boolean(additionalDiagrams[question.id]);
   return <figure className="diagram-frame">
     <svg className="diagram-svg" viewBox="0 0 760 260" role="img" aria-label={`نمودار علمی: ${question.title}`}>
       <defs>
@@ -555,7 +693,7 @@ export default function Diagram({ question }: { question: Question }) {
       <text x="22" y="25" className="diagram-eyebrow">ACADEMIC VISUAL</text>
       <text x="738" y="27" textAnchor="end" className="diagram-heading">{question.id.toUpperCase()} · مدل مفهومی</text>
       <line x1="22" y1="39" x2="738" y2="39" stroke="var(--line)" />
-      {renderer ? renderer(marker) : <Flow marker={marker} nodes={[
+      {renderer ? renderer(marker) : hasAdditional ? <AdditionalDiagram questionId={question.id} marker={marker} /> : <Flow marker={marker} nodes={[
         { label: 'ورودی', sub: 'Input', tone: 'a' }, { label: 'پردازش', sub: 'Process', tone: 'b' }, { label: 'خروجی', sub: 'Output', tone: 'c' },
       ]} />}
     </svg>

@@ -7,12 +7,12 @@ export const questions: Question[] = [
     "en": "What happens to information diffusion and network structure when high-betweenness users are removed?",
     "summary": "مرکزیت بینابینی نشان می‌دهد یک گره چند بار در مسیرهای کوتاه میان جفت‌گره‌های دیگر قرار می‌گیرد. حذف گره‌های دارای مرکزیت بینابینی بالا ممکن است شبکه را چندپاره کند، طول مسیرها را افزایش دهد و پل‌های میان جوامع را حذف کند. اثر واقعی به مسیرهای جایگزین، افزونگی شبکه، میزان فعالیت و مدل انتشار وابسته است و باید با شبیه‌سازی سنجیده شود.",
     "english": "Betweenness centrality measures how often a node lies on shortest paths between other node pairs. Removing high-betweenness nodes may fragment a network, increase path lengths, and remove bridges between communities. The actual effect depends on alternative paths, network redundancy, activity, and the diffusion model; it should be tested through simulation.",
-    "reference": "منبع PDF در دسترس نیست.",
+    "reference": "Zafarani, R., Abbasi, M. A., & Liu, H. (2014). Social Media Mining: An Introduction. Cambridge University Press. فصل ۳، Network Measures؛ فصل ۷، Information Diffusion in Social Media.",
     "quote": "",
     "quote_fa": "نقل‌قول دقیقِ تأییدشده در دسترس نیست.",
-    "status": "نیازمند منبع تکمیلی",
     "explanation": "مرکزیت بینابینی تعداد یا سهم مسیرهای کوتاه میان جفت‌گره‌های دیگر را که از یک گره عبور می‌کنند اندازه می‌گیرد. گره با بینابینی بالا ممکن است پل ارتباطی دو جامعه باشد؛ حذف آن می‌تواند مسیرها را طولانی، شبکه را چندپاره و انتشار پیام را کند یا قطع کند. اما اثر حذف به مسیرهای جایگزین، افزونگی شبکه، رفتار کاربران و مدل انتشار وابسته است. بنابراین نباید صرفاً از رتبه مرکزیت نتیجه قطعی گرفت.",
-    "method": "گراف را تعریف و بینابینی را محاسبه کنید؛ حذف هدفمند گره‌های رتبه بالا را با حذف تصادفی مقایسه کنید؛ پس از هر حذف، مؤلفه‌های متصل، طول مسیر و اندازه آبشار انتشار را اندازه بگیرید. شاخص‌ها: اندازه بزرگ‌ترین مؤلفه، reachability، میانگین طول مسیر و زمان انتشار. بینابینی بالا لزوماً به معنای محبوبیت یا نفوذ واقعی نیست."
+    "method": "گراف را تعریف و بینابینی را محاسبه کنید؛ حذف هدفمند گره‌های رتبه بالا را با حذف تصادفی مقایسه کنید؛ پس از هر حذف، مؤلفه‌های متصل، طول مسیر و اندازه آبشار انتشار را اندازه بگیرید. شاخص‌ها: اندازه بزرگ‌ترین مؤلفه، reachability، میانگین طول مسیر و زمان انتشار. بینابینی بالا لزوماً به معنای محبوبیت یا نفوذ واقعی نیست.",
+    "referenceUrl": "https://www.socialmediamining.info/book/"
   },
   {
     "id": "cn-2",
@@ -23,9 +23,9 @@ export const questions: Question[] = [
     "reference": "Kwak et al. (2010), What Is Twitter, a Social Network or a News Media? Proceedings of WWW '10, pp. 591–600. ACM. DOI: 10.1145/1772690.1772751.",
     "quote": "“In its follower-following topology analysis we have found ... low reciprocity...”",
     "quote_fa": "«در تحلیل توپولوژی دنبال‌کننده–دنبال‌شونده، ... دوسویگی پایین ... مشاهده شد.» (ترجمه غیررسمی)",
-    "status": "منبع مرتبط شناسایی شده",
     "explanation": "در گراف بدون جهت، رابطه دوسویه مدل می‌شود؛ در گراف جهت‌دار، یال از مبدأ به مقصد است و رابطه معکوس را تضمین نمی‌کند. رابطه دوستی ممکن است بدون جهت مدل شود، اما دنبال‌کردن معمولاً جهت‌دار است. در گراف جهت‌دار، انتشار بالقوه پیام تابع جهت یال‌هاست و دسترسی از یک گره به گره دیگر ممکن است یک‌طرفه باشد.\n\nباید میان وجود رابطه، نمایش محتوا، مشاهده و بازنشر تمایز گذاشت. داشتن یال دنبال‌کردن ثابت نمی‌کند کاربر واقعاً پست را دیده است؛ الگوریتم رتبه‌بندی و تنظیمات حریم خصوصی نیز اثر دارند.",
-    "method": "برای مقایسه، یک مجموعه گره را در دو مدل جهت‌دار و بدون جهت بسازید و مدل انتشار یکسانی اجرا کنید. اندازه آبشار، عمق، سرعت رسیدن و تعداد گره‌های قابل دسترس را بسنجید. مقایسه پلتفرم‌های واقعی باید با احتیاط انجام شود، زیرا سازوکار نمایش محتوا از توپولوژی ساده پیچیده‌تر است."
+    "method": "برای مقایسه، یک مجموعه گره را در دو مدل جهت‌دار و بدون جهت بسازید و مدل انتشار یکسانی اجرا کنید. اندازه آبشار، عمق، سرعت رسیدن و تعداد گره‌های قابل دسترس را بسنجید. مقایسه پلتفرم‌های واقعی باید با احتیاط انجام شود، زیرا سازوکار نمایش محتوا از توپولوژی ساده پیچیده‌تر است.",
+    "referenceUrl": "https://doi.org/10.1145/1772690.1772751"
   },
   {
     "id": "cn-3",
@@ -36,9 +36,9 @@ export const questions: Question[] = [
     "reference": "Traag, V. A., Waltman, L., & van Eck, N. J. (2019), From Louvain to Leiden: Guaranteeing Well-Connected Communities. Scientific Reports, 9, 5233. DOI: 10.1038/s41598-019-41695-z. Open Access.",
     "quote": "“Community detection is often used to understand the structure of large and complex networks.”",
     "quote_fa": "«تشخیص جامعه اغلب برای درک ساختار شبکه‌های بزرگ و پیچیده استفاده می‌شود.» (ترجمه غیررسمی)",
-    "status": "منبع مرتبط شناسایی شده",
     "explanation": "تشخیص جامعه گروه‌هایی از گره‌ها را می‌یابد که ارتباط درون‌گروهی آن‌ها نسبت به ارتباط برون‌گروهی قوی‌تر است. این گروه‌ها الزاماً رسمی یا خودآگاه نیستند؛ ممکن است افراد به دلیل تعامل با موضوع، رویداد یا زنجیره ارتباطی مشترک در یک جامعه ساختاری قرار گیرند. الگوریتم Louvain معیار modularity را بهینه می‌کند و Leiden بهبودهایی برای اتصال درونی جوامع دارد.\n\nخروجی الگوریتم یک فرضیه ساختاری است، نه حقیقت قطعی درباره هویت افراد. نوع رابطه، وزن یال، بازه زمانی و پارامتر resolution بر نتیجه اثر می‌گذارند.",
-    "method": "گراف تعامل را بسازید؛ وزن و نوع رابطه را تعریف کنید؛ Louvain یا Leiden را اجرا کنید؛ پارامتر resolution را تغییر دهید؛ و پایداری گروه‌ها را در بازه‌های زمانی بررسی کنید. محدودیت‌ها شامل resolution limit، حساسیت به پارامتر و چندعضویتی افراد در جوامع موضوعی است. معیارها: modularity، اتصال درونی و پایداری زمانی."
+    "method": "گراف تعامل را بسازید؛ وزن و نوع رابطه را تعریف کنید؛ Louvain یا Leiden را اجرا کنید؛ پارامتر resolution را تغییر دهید؛ و پایداری گروه‌ها را در بازه‌های زمانی بررسی کنید. محدودیت‌ها شامل resolution limit، حساسیت به پارامتر و چندعضویتی افراد در جوامع موضوعی است. معیارها: modularity، اتصال درونی و پایداری زمانی.",
+    "referenceUrl": "https://doi.org/10.1038/s41598-019-41695-z"
   },
   {
     "id": "cn-4",
@@ -46,12 +46,12 @@ export const questions: Question[] = [
     "en": "How should large volumes of images and videos be stored and retrieved efficiently?",
     "summary": "در طراحی مقیاس‌پذیر، فایل رسانه‌ای از فراداده قابل جست‌وجوی آن جدا می‌شود. تصاویر و ویدئوها در ذخیره‌سازی شیءگرا و توزیع‌شده قرار می‌گیرند و مالکیت، قواعد دسترسی و ویژگی‌های جست‌وجوپذیر در پایگاه داده ذخیره می‌شوند. CDN، حافظه نهان، تصویر بندانگشتی، تبدیل قالب، افراز، سیاست چرخه عمر و هش محتوا می‌توانند تحویل و مدیریت را بهبود دهند. طراحی به تأخیر، دوام، الگوی دسترسی، پراکندگی جغرافیایی و هزینه وابسته است.",
     "english": "A scalable design separates binary media objects from searchable metadata. Images and videos can be stored in distributed object storage, while ownership, access rules, and searchable attributes are stored in a database. CDN, caching, thumbnails, transcoding, partitioning, lifecycle policies, and content hashes can improve delivery and management. The design depends on latency, durability, access patterns, geography, and cost.",
-    "reference": "منبع PDF در دسترس نیست.",
+    "reference": "Kleppmann, M. (2017). Designing Data-Intensive Applications. O’Reilly Media. فصل ۳، Storage and Retrieval؛ برای ذخیره‌سازی رسانه و الگوهای توزیع‌شده.",
     "quote": "",
     "quote_fa": "نقل‌قول دقیقِ تأییدشده در دسترس نیست.",
-    "status": "نیازمند منبع تکمیلی",
     "explanation": "برای رسانه حجیم، فایل باینری را از فراداده جدا کنید. تصویر و ویدئو در Object Storage توزیع‌شده ذخیره شود و اطلاعاتی مانند مالک، زمان بارگذاری، مجوز، اندازه، قالب و مسیر فایل در پایگاه داده ثبت گردد. CDN محتوا را به کاربر نزدیک می‌کند؛ thumbnail، cache، فشرده‌سازی و transcoding نسخه‌های مناسب دستگاه و پهنای باند می‌سازند. هش محتوا نیز برای تشخیص فایل تکراری مفید است.",
-    "method": "خط لوله پیشنهادی: بارگذاری امن؛ ذخیره فایل اصلی؛ ثبت فراداده؛ پردازش غیرهم‌زمان؛ ساخت نسخه‌های مشتق‌شده؛ انتشار از CDN؛ و اعمال سیاست پشتیبان‌گیری و چرخه عمر. معیارها: زمان شروع پخش، نرخ خطا، cache hit، هزینه هر گیگابایت و دوام داده. دسترسی خصوصی باید در CDN نیز رعایت شود."
+    "method": "خط لوله پیشنهادی: بارگذاری امن؛ ذخیره فایل اصلی؛ ثبت فراداده؛ پردازش غیرهم‌زمان؛ ساخت نسخه‌های مشتق‌شده؛ انتشار از CDN؛ و اعمال سیاست پشتیبان‌گیری و چرخه عمر. معیارها: زمان شروع پخش، نرخ خطا، cache hit، هزینه هر گیگابایت و دوام داده. دسترسی خصوصی باید در CDN نیز رعایت شود.",
+    "referenceUrl": "https://martin.kleppmann.com/2017/03/27/designing-data-intensive-applications.html"
   },
   {
     "id": "cn-5",
@@ -59,12 +59,12 @@ export const questions: Question[] = [
     "en": "Which workloads are better suited to SQL versus NoSQL in a new social network?",
     "summary": "در معماری چندمدلی، چند فناوری ذخیره‌سازی بر اساس نیاز بارکاری انتخاب می‌شوند. پایگاه رابطه‌ای برای موجودیت‌های تراکنشی مانند حساب و پرداخت مناسب است. پایگاه سندگرا برای فراداده منعطف پروفایل یا محتوا، پایگاه گرافی برای پیمایش روابط و ذخیره‌سازی شیءگرا برای رسانه مناسب است. طراحی باید سازگاری، تراکنش‌ها، پیچیدگی عملیاتی، تکثیر و همگام‌سازی میان مخازن را در نظر بگیرد.",
     "english": "Polyglot persistence selects multiple storage technologies according to workload. Relational databases suit transactional entities such as accounts and payments. Document stores can suit flexible profile or content metadata; graph databases support relationship traversals; object storage holds media. The design must account for consistency, transactions, operational complexity, duplication, and synchronization across stores.",
-    "reference": "منبع PDF در دسترس نیست.",
+    "reference": "Kleppmann, M. (2017). Designing Data-Intensive Applications. O’Reilly Media. فصل ۲، Data Models and Query Languages؛ مقایسه مدل رابطه‌ای و سندگرا.",
     "quote": "",
     "quote_fa": "نقل‌قول دقیقِ تأییدشده در دسترس نیست.",
-    "status": "نیازمند منبع تکمیلی",
     "explanation": "انتخاب SQL و NoSQL باید بر اساس الگوی دسترسی و نیاز سازگاری باشد. حساب، پرداخت و داده‌های تراکنشی معمولاً به قیود یکپارچگی و تراکنش نیاز دارند و پایگاه رابطه‌ای گزینه مناسبی است. پروفایل یا محتوای با ساختار متغیر ممکن است در پایگاه سندگرا نگهداری شود؛ روابط دنبال‌کردن و پیمایش چندمرحله‌ای می‌تواند از پایگاه گرافی سود ببرد؛ فایل رسانه‌ای نیز در Object Storage قرار می‌گیرد.\n\nاین معماری چندمدلی انعطاف دارد، اما پیچیدگی هماهنگ‌سازی، تکثیر داده، مانیتورینگ و پشتیبان‌گیری را افزایش می‌دهد.",
-    "method": "برای هر نوع داده پرس‌وجوهای پرتکرار و نیاز تراکنشی را ثبت کنید؛ منبع حقیقت را تعیین کنید؛ همگام‌سازی و retry را طراحی کنید؛ و فقط در صورت نیاز اندازه‌گیری‌شده فناوری جدید اضافه کنید. معیارها: تأخیر، throughput، سازگاری، دسترس‌پذیری و هزینه عملیات."
+    "method": "برای هر نوع داده پرس‌وجوهای پرتکرار و نیاز تراکنشی را ثبت کنید؛ منبع حقیقت را تعیین کنید؛ همگام‌سازی و retry را طراحی کنید؛ و فقط در صورت نیاز اندازه‌گیری‌شده فناوری جدید اضافه کنید. معیارها: تأخیر، throughput، سازگاری، دسترس‌پذیری و هزینه عملیات.",
+    "referenceUrl": "https://www.oreilly.com/library/view/designing-data-intensive-applications/9781491903063/"
   },
   {
     "id": "cn-6",
@@ -72,12 +72,12 @@ export const questions: Question[] = [
     "en": "What are the challenges of real-time analytics when millions of posts are generated continuously?",
     "summary": "تحلیل بلادرنگ باید نرخ بالای ورود داده، جهش ترافیک، ترتیب زمانی رخدادها، رخدادهای دیررس و تکراری، مدیریت وضعیت، فشار برگشتی، بازیابی خطا و محدودیت تأخیر را مدیریت کند. ارزیابی باید توان عملیاتی، تأخیر سرتاسری، اندازه وضعیت، زمان بازیابی و رفتار سیستم در برابر از دست‌رفتن داده را اندازه‌گیری کند.",
     "english": "Real-time stream analytics must handle high ingestion rates, bursty traffic, event-time ordering, late and duplicate events, state management, backpressure, fault recovery, and strict latency targets. Evaluation should measure throughput, end-to-end latency, state size, recovery time, and data-loss behavior under failure.",
-    "reference": "منبع PDF در دسترس نیست.",
+    "reference": "Apache Spark Documentation, Structured Streaming Programming Guide؛ Kleppmann, M. (2017), Designing Data-Intensive Applications, فصل ۱۱، Stream Processing.",
     "quote": "",
     "quote_fa": "نقل‌قول دقیقِ تأییدشده در دسترس نیست.",
-    "status": "نیازمند منبع تکمیلی",
     "explanation": "تحلیل بلادرنگ داده را هنگام ورود یا با تأخیر محدود پردازش می‌کند. در میلیون‌ها پست، ترافیک جهشی، پیام تکراری، رخداد دیررس، ترتیب زمانی، مدیریت وضعیت، backpressure، پارتیشن‌بندی و بازیابی خطا چالش‌های اصلی‌اند. زمان رخداد (event time) با زمان پردازش (processing time) متفاوت است؛ برای پنجره‌های زمانی باید watermark و سیاست رخداد دیررس تعریف شود.",
-    "method": "معماری معمول شامل منبع رویداد، message broker، پردازشگر جریان، ذخیره‌ساز و داشبورد است. رویدادها شناسه یکتا داشته باشند؛ پردازش idempotent طراحی شود؛ checkpoint و بازیابی آزموده شود. معیارها: throughput، تأخیر p95/p99، consumer lag، نرخ پیام تکراری و زمان بازیابی. بلادرنگ به معنای تأخیر صفر نیست؛ باید SLO مشخص شود."
+    "method": "معماری معمول شامل منبع رویداد، message broker، پردازشگر جریان، ذخیره‌ساز و داشبورد است. رویدادها شناسه یکتا داشته باشند؛ پردازش idempotent طراحی شود؛ checkpoint و بازیابی آزموده شود. معیارها: throughput، تأخیر p95/p99، consumer lag، نرخ پیام تکراری و زمان بازیابی. بلادرنگ به معنای تأخیر صفر نیست؛ باید SLO مشخص شود.",
+    "referenceUrl": "https://spark.apache.org/docs/latest/streaming/index.html"
   },
   {
     "id": "cn-7",
@@ -88,9 +88,9 @@ export const questions: Question[] = [
     "reference": "Bakshy, E., Messing, S., & Adamic, L. A. (2015), Exposure to Ideologically Diverse News and Opinion on Facebook. Science, 348(6239), 1130–1132. DOI: 10.1126/science.aaa1160.",
     "quote": "“Compared with algorithmic ranking, individuals’ choices played a stronger role in limiting exposure to cross-cutting content.”",
     "quote_fa": "«در مقایسه با رتبه‌بندی الگوریتمی، انتخاب‌های خود افراد نقش قوی‌تری در محدود کردن مواجهه با محتوای دارای دیدگاه متقاطع داشت.» (ترجمه غیررسمی)",
-    "status": "منبع مرتبط شناسایی شده",
     "explanation": "اگر سامانه پیشنهاددهنده فقط کلیک یا زمان ماندن را بیشینه کند، ممکن است محتوای مشابه علایق قبلی کاربر را بیشتر نشان دهد و مواجهه با دیدگاه‌های دیگر کاهش یابد. این حلقه بازخورد می‌تواند اتاق پژواک ایجاد کند. راه‌حل حذف شخصی‌سازی نیست؛ باید ارتباط محتوا با تنوع، اعتبار منبع و اختیار کاربر متوازن شود.\n\nروش‌هایی مانند رتبه‌بندی مجدد آگاه از تنوع، محدودیت تکرار منابع، پیشنهاد موضوعات تازه، توضیح دلیل پیشنهاد و کنترل ترجیحات کاربر قابل بررسی‌اند.",
-    "method": "تابع هدف چندمعیاره شامل relevance، diversity، credibility و user control تعریف کنید؛ با آزمایش کنترل‌شده اثر آن را بسنجید. تنوع صوری کافی نیست و نباید به نمایش محتوای نامرتبط یا بی‌اعتبار منجر شود. معیارها: relevance، diversity، novelty، کیفیت منبع، رضایت و نرخ گزارش محتوا."
+    "method": "تابع هدف چندمعیاره شامل relevance، diversity، credibility و user control تعریف کنید؛ با آزمایش کنترل‌شده اثر آن را بسنجید. تنوع صوری کافی نیست و نباید به نمایش محتوای نامرتبط یا بی‌اعتبار منجر شود. معیارها: relevance، diversity، novelty، کیفیت منبع، رضایت و نرخ گزارش محتوا.",
+    "referenceUrl": "https://doi.org/10.1126/science.aaa1160"
   },
   {
     "id": "cn-8",
@@ -101,9 +101,9 @@ export const questions: Question[] = [
     "reference": "Liben-Nowell, D., & Kleinberg, J. (2007), The Link-Prediction Problem for Social Networks. JASIST, 58(7), 1019–1031. DOI: 10.1002/asi.20591.",
     "quote": "“We formalize this question as the link-prediction problem...”",
     "quote_fa": "«ما این پرسش را به‌صورت مسئله پیش‌بینی پیوند صورت‌بندی می‌کنیم...» (ترجمه غیررسمی)",
-    "status": "منبع مرتبط شناسایی شده",
     "explanation": "پیش‌بینی پیوند تخمین می‌زند کدام دو گره بدون یال مستقیم ممکن است در آینده متصل شوند. بستار سه‌تایی بیان می‌کند دو گره با همسایگان مشترک ممکن است احتمال بیشتری برای اتصال داشته باشند. Common Neighbors تعداد همسایه مشترک را می‌شمارد؛ Jaccard آن را نسبت به کل همسایگان نرمال می‌کند؛ Adamic–Adar به همسایگان کم‌درجه وزن بیشتری می‌دهد؛ Preferential Attachment از درجه دو گره استفاده می‌کند.\n\nهیچ معیار واحدی در همه شبکه‌ها بهترین نیست؛ عوامل خارج از گراف نیز بر شکل‌گیری دوستی اثر دارند.",
-    "method": "گراف زمان t را برای استخراج ویژگی استفاده کنید و یال‌های ایجادشده در بازه آینده را برچسب بزنید. از تقسیم زمانی برای جلوگیری از نشت اطلاعات استفاده کنید. معیارها: Precision@K، Recall@K، MAP و PR-AUC. پیش‌بینی آماری به معنای مناسب یا مطلوب بودن یک رابطه نیست."
+    "method": "گراف زمان t را برای استخراج ویژگی استفاده کنید و یال‌های ایجادشده در بازه آینده را برچسب بزنید. از تقسیم زمانی برای جلوگیری از نشت اطلاعات استفاده کنید. معیارها: Precision@K، Recall@K، MAP و PR-AUC. پیش‌بینی آماری به معنای مناسب یا مطلوب بودن یک رابطه نیست.",
+    "referenceUrl": "https://doi.org/10.1002/asi.20591"
   },
   {
     "id": "cn-9",
@@ -111,12 +111,12 @@ export const questions: Question[] = [
     "en": "How can graph-pattern analysis distinguish social bots from genuine users?",
     "summary": "تشخیص بات مبتنی بر گراف، نشانه‌هایی مانند فعالیت هم‌زمان، همسایگی تکراری، دوسویگی غیرعادی، هدف‌های هماهنگ و خوشه‌های تعاملی متراکم را بررسی می‌کند. این نشانه‌ها را می‌توان با فراداده حساب، متن و رفتار زمانی ترکیب کرد. شبکه عصبی گرافی می‌تواند از همسایگی‌ها یاد بگیرد؛ اما برچسب‌ها ممکن است پرخطا باشند و مهاجمان رفتار خود را تطبیق دهند؛ بنابراین ارزیابی به تقسیم زمانی و معیارهای مناسب عدم‌توازن کلاس نیاز دارد.",
     "english": "Graph-based bot detection examines structural and behavioral signals such as synchronized activity, repeated neighborhoods, abnormal reciprocity, coordinated targets, and dense interaction clusters. These signals can be combined with account metadata, text, and temporal behavior. Graph neural networks can learn from neighborhoods, but labels may be noisy and adversaries adapt; robust evaluation needs time-aware splits and class-imbalance metrics.",
-    "reference": "منبع PDF در دسترس نیست.",
+    "reference": "Zafarani, R., Abbasi, M. A., & Liu, H. (2014). Social Media Mining: An Introduction. Cambridge University Press. فصل ۱۰، Behavior Analytics؛ برای مبانی تحلیل رفتار و الگوهای غیرعادی.",
     "quote": "",
     "quote_fa": "نقل‌قول دقیقِ تأییدشده در دسترس نیست.",
-    "status": "نیازمند منبع تکمیلی",
     "explanation": "تشخیص بات باید ترکیبی از ویژگی‌های رفتاری، زمانی، محتوایی و ساختاری باشد. در گراف، الگوی دنبال‌کردن غیرعادی، همسایگی مشابه، تعامل هماهنگ، خوشه‌های پرتراکم و بازنشر هم‌زمان می‌توانند نشانه بررسی باشند. طبقه‌بندهای کلاسیک از ویژگی‌های استخراج‌شده استفاده می‌کنند و Graph Neural Networkها اطلاعات همسایه‌ها و ساختار محلی را یاد می‌گیرند.\n\nهیچ ویژگی منفردی اثبات بات بودن نیست؛ مهاجمان رفتار را تغییر می‌دهند و برچسب‌های آموزشی نیز ممکن است ناقص باشند.",
-    "method": "گراف تعامل و زمان‌مهر رویدادها را بسازید؛ ویژگی‌ها را استخراج کنید؛ مدل را با داده برچسب‌خورده آموزش دهید؛ خروجی مشکوک را برای بازبینی انسانی اولویت‌بندی کنید؛ و مدل را در طول زمان بازآموزی کنید. معیارها: precision، recall، F1، PR-AUC و نرخ مثبت کاذب. خطای مثبت کاذب می‌تواند به کاربران واقعی آسیب بزند."
+    "method": "گراف تعامل و زمان‌مهر رویدادها را بسازید؛ ویژگی‌ها را استخراج کنید؛ مدل را با داده برچسب‌خورده آموزش دهید؛ خروجی مشکوک را برای بازبینی انسانی اولویت‌بندی کنید؛ و مدل را در طول زمان بازآموزی کنید. معیارها: precision، recall، F1، PR-AUC و نرخ مثبت کاذب. خطای مثبت کاذب می‌تواند به کاربران واقعی آسیب بزند.",
+    "referenceUrl": "https://www.socialmediamining.info/book/"
   },
   {
     "id": "cn-10",
@@ -127,9 +127,9 @@ export const questions: Question[] = [
     "reference": "Yu, H., Gibbons, P. B., Kaminsky, M., & Xiao, F. (2008), SybilLimit: A Near-Optimal Social Network Defense against Sybil Attacks. IEEE Symposium on Security and Privacy. DOI: 10.1109/SP.2008.13.",
     "quote": "“This paper presents the novel SybilLimit protocol...”",
     "quote_fa": "«این مقاله پروتکل جدید SybilLimit را ارائه می‌کند...» (ترجمه غیررسمی)",
-    "status": "منبع مرتبط شناسایی شده",
     "explanation": "در حمله Sybil، یک مهاجم چندین هویت ظاهراً مستقل می‌سازد یا کنترل می‌کند تا اعتماد، رأی، دنبال‌کننده یا نفوذ مصنوعی ایجاد کند. دفاع مبتنی بر گراف از این فرض بهره می‌برد که ساخت تعداد زیادی هویت آسان‌تر از ایجاد روابط اجتماعی معتبر و مستقل است. SybilLimit از ساختار گراف و پیمایش تصادفی برای محدود کردن نفوذ هویت‌های ناحیه مهاجم استفاده می‌کند؛ تضمین آن وابسته به فرض‌های ساختاری و کیفیت پیوندهای اعتماد است.",
-    "method": "دفاع باید چندلایه باشد: تحلیل گراف، محدودیت نرخ، اعتبارسنجی مرحله‌ای، تشخیص هماهنگی و بازبینی موارد پرخطر. نرخ کشف Sybil، نرخ مسدودسازی اشتباه، هزینه حمله و تأخیر تصمیم را اندازه بگیرید. الگوریتم گرافی به‌تنهایی کافی نیست و باید مسیر اعتراض کاربران واقعی فراهم باشد."
+    "method": "دفاع باید چندلایه باشد: تحلیل گراف، محدودیت نرخ، اعتبارسنجی مرحله‌ای، تشخیص هماهنگی و بازبینی موارد پرخطر. نرخ کشف Sybil، نرخ مسدودسازی اشتباه، هزینه حمله و تأخیر تصمیم را اندازه بگیرید. الگوریتم گرافی به‌تنهایی کافی نیست و باید مسیر اعتراض کاربران واقعی فراهم باشد.",
+    "referenceUrl": "https://doi.org/10.1109/SP.2008.13"
   },
   {
     "id": "cn-11",
@@ -137,12 +137,12 @@ export const questions: Question[] = [
     "en": "What is a social network and how can it be modeled as a graph?",
     "summary": "شبکه اجتماعی را می‌توان به‌صورت G=(V,E) مدل کرد؛ رأس‌ها نماینده افراد یا حساب‌ها و یال‌ها نماینده روابط یا تعامل‌ها هستند. یال‌ها می‌توانند جهت‌دار یا بدون جهت، وزن‌دار یا بدون وزن و ایستا یا زمان‌دار باشند. معنای هر یال باید دقیق تعریف شود؛ مانند دوستی، دنبال‌کردن، پیام‌دادن یا هم‌نویسندگی.",
     "english": "A social network can be modeled as G=(V,E), where vertices represent actors or accounts and edges represent relationships or interactions. Edges may be directed or undirected, weighted or unweighted, and static or time-stamped. The meaning of each edge must be defined, such as friendship, following, messaging, or co-authorship.",
-    "reference": "منبع PDF در دسترس نیست.",
+    "reference": "Zafarani, R., Abbasi, M. A., & Liu, H. (2014). Social Media Mining: An Introduction. Cambridge University Press. فصل ۲، Graph Essentials.",
     "quote": "",
     "quote_fa": "نقل‌قول دقیقِ تأییدشده در دسترس نیست.",
-    "status": "نیازمند منبع تکمیلی",
     "explanation": "شبکه اجتماعی مجموعه‌ای از بازیگران و روابط میان آن‌هاست. در مدل گرافی، رأس‌ها افراد، حساب‌ها یا سازمان‌ها و یال‌ها روابطی مانند دوستی، دنبال‌کردن، پیام یا همکاری را نمایش می‌دهند. گراف با G=(V,E) تعریف می‌شود. یال می‌تواند جهت‌دار، وزن‌دار، چندنوعی یا زمان‌دار باشد؛ معنای آن باید پیش از تحلیل دقیق تعریف شود.",
-    "method": "مرز شبکه و واحد تحلیل را تعیین کنید؛ نوع رابطه، جهت، وزن و زمان را مشخص کنید؛ داده را پاک‌سازی و سپس با فهرست مجاورت، ماتریس یا فهرست یال ذخیره کنید. معیارهای اولیه شامل تعداد رأس و یال، چگالی، توزیع درجه و مؤلفه‌هاست. شبکه مشاهده‌شده معمولاً نمونه‌ای ناقص از روابط واقعی است."
+    "method": "مرز شبکه و واحد تحلیل را تعیین کنید؛ نوع رابطه، جهت، وزن و زمان را مشخص کنید؛ داده را پاک‌سازی و سپس با فهرست مجاورت، ماتریس یا فهرست یال ذخیره کنید. معیارهای اولیه شامل تعداد رأس و یال، چگالی، توزیع درجه و مؤلفه‌هاست. شبکه مشاهده‌شده معمولاً نمونه‌ای ناقص از روابط واقعی است.",
+    "referenceUrl": "https://www.socialmediamining.info/book/"
   },
   {
     "id": "cn-12",
@@ -150,12 +150,12 @@ export const questions: Question[] = [
     "en": "What do nodes and edges represent in network analysis?",
     "summary": "گره نماینده موجودیتی مانند فرد، حساب کاربری، سرور یا دستگاه است. یال رابطه، ارتباط یا تعامل میان دو گره را نشان می‌دهد. یال می‌تواند جهت، وزن، نوع و زمان داشته باشد. تعریف نادرست گره یا یال می‌تواند معیارهای گراف را بی‌اعتبار کند.",
     "english": "A node represents an entity such as a person, account, server, or device. An edge represents a relationship, communication, or interaction between two nodes. Edges may carry direction, weight, type, and timestamp. Incorrectly defining nodes or edges can invalidate later graph metrics.",
-    "reference": "منبع PDF در دسترس نیست.",
+    "reference": "Zafarani, R., Abbasi, M. A., & Liu, H. (2014). Social Media Mining: An Introduction. Cambridge University Press. فصل ۲، Graph Essentials.",
     "quote": "",
     "quote_fa": "نقل‌قول دقیقِ تأییدشده در دسترس نیست.",
-    "status": "نیازمند منبع تکمیلی",
     "explanation": "گره یا رأس نماینده موجودیتی مانند فرد، حساب، سرور یا دستگاه است. یال رابطه یا تعامل میان دو گره را نشان می‌دهد. یال می‌تواند جهت‌دار یا بدون جهت، وزن‌دار یا بدون وزن و دارای نوع و زمان باشد. وزن ممکن است تعداد تعامل، شدت رابطه، هزینه مسیر یا ظرفیت ارتباط را نشان دهد؛ بنابراین معنای وزن باید مستند شود.",
-    "method": "برای هر گره شناسه یکتا و برای هر یال مبدأ، مقصد، نوع رابطه، زمان و وزن تعریف کنید. روابط تکراری و نامعتبر را کنترل کنید. وجود یال به‌تنهایی اثبات نمی‌کند رابطه دوطرفه یا پایدار است. شاخص‌ها: تعداد گره و یال، درجه ورودی و خروجی و توزیع وزن."
+    "method": "برای هر گره شناسه یکتا و برای هر یال مبدأ، مقصد، نوع رابطه، زمان و وزن تعریف کنید. روابط تکراری و نامعتبر را کنترل کنید. وجود یال به‌تنهایی اثبات نمی‌کند رابطه دوطرفه یا پایدار است. شاخص‌ها: تعداد گره و یال، درجه ورودی و خروجی و توزیع وزن.",
+    "referenceUrl": "https://www.socialmediamining.info/book/"
   },
   {
     "id": "cn-13",
@@ -163,12 +163,12 @@ export const questions: Question[] = [
     "en": "How is a network graph represented?",
     "summary": "گراف با مجموعه رأس‌ها و یال‌ها تعریف می‌شود و در پیاده‌سازی می‌تواند به‌صورت فهرست مجاورت، ماتریس مجاورت یا فهرست یال نمایش داده شود. در گراف بدون جهت، یال جهت ندارد. در گراف جهت‌دار، یال (u,v) از u به v اشاره می‌کند و وجود یال معکوس را نتیجه نمی‌دهد. روش نمایش بر حافظه و کارایی الگوریتم اثر می‌گذارد.",
     "english": "A graph is represented by a vertex set and an edge set, and computationally by an adjacency list, adjacency matrix, or edge list. In an undirected graph, an edge has no orientation. In a directed graph, an edge (u,v) points from u to v and does not imply an edge from v to u. Representation affects memory and algorithmic performance.",
-    "reference": "منبع PDF در دسترس نیست.",
+    "reference": "Zafarani, R., Abbasi, M. A., & Liu, H. (2014). Social Media Mining: An Introduction. Cambridge University Press. فصل ۲، Graph Representation and Types.",
     "quote": "",
     "quote_fa": "نقل‌قول دقیقِ تأییدشده در دسترس نیست.",
-    "status": "نیازمند منبع تکمیلی",
     "explanation": "گراف را می‌توان با فهرست یال، فهرست مجاورت یا ماتریس مجاورت نمایش داد. فهرست یال برای ذخیره روابط و تبادل داده ساده است؛ فهرست مجاورت برای پیمایش همسایه‌ها در گراف تنک کارآمد است؛ ماتریس مجاورت بررسی وجود یال را سریع می‌کند اما برای گراف بزرگ و تنک حافظه زیادی می‌خواهد.\n\nدر گراف بدون جهت، رابطه متقارن و ماتریس معمولاً متقارن است. در گراف جهت‌دار، یال u→v وجود یال v→u را تضمین نمی‌کند.",
-    "method": "چگالی و عملیات مورد نیاز را بسنجید. برای شبکه بزرگ و تنک معمولاً فهرست مجاورت مناسب است؛ برای گراف متراکم یا عملیات ماتریسی، ماتریس را بررسی کنید. معیارها: حافظه، زمان پیمایش همسایه، بررسی وجود یال و هزینه به‌روزرسانی."
+    "method": "چگالی و عملیات مورد نیاز را بسنجید. برای شبکه بزرگ و تنک معمولاً فهرست مجاورت مناسب است؛ برای گراف متراکم یا عملیات ماتریسی، ماتریس را بررسی کنید. معیارها: حافظه، زمان پیمایش همسایه، بررسی وجود یال و هزینه به‌روزرسانی.",
+    "referenceUrl": "https://www.socialmediamining.info/book/"
   },
   {
     "id": "cn-14",
@@ -176,12 +176,12 @@ export const questions: Question[] = [
     "en": "How do degree, betweenness, and closeness centrality differ?",
     "summary": "مرکزیت درجه تعداد ارتباط‌های مستقیم گره را می‌شمارد. مرکزیت بینابینی سهم مسیرهای کوتاه میان جفت‌گره‌های دیگر را می‌سنجد که از یک گره عبور می‌کنند. مرکزیت نزدیکی بر معکوس فاصله مسیرهای کوتاه تا گره‌های قابل دسترس استوار است و برای گراف‌های گسسته نسخه‌های متفاوتی دارد. هر معیار نوع متفاوتی از اهمیت ساختاری را نشان می‌دهد.",
     "english": "Degree centrality counts direct ties. Betweenness centrality measures the share of shortest paths between other node pairs that pass through a node. Closeness centrality is based on inverse shortest-path distance to reachable nodes, with variants for disconnected graphs. Each metric captures a different form of structural importance.",
-    "reference": "منبع PDF در دسترس نیست.",
+    "reference": "Zafarani, R., Abbasi, M. A., & Liu, H. (2014). Social Media Mining: An Introduction. Cambridge University Press. فصل ۳، Network Measures.",
     "quote": "",
     "quote_fa": "نقل‌قول دقیقِ تأییدشده در دسترس نیست.",
-    "status": "نیازمند منبع تکمیلی",
     "explanation": "مرکزیت درجه تعداد ارتباط مستقیم گره را می‌شمارد؛ در گراف جهت‌دار باید درجه ورودی و خروجی جدا شود. مرکزیت بینابینی سهم مسیرهای کوتاه میان جفت‌گره‌های دیگر را که از گره می‌گذرند اندازه می‌گیرد و نقش واسطه‌ای را نشان می‌دهد. مرکزیت نزدیکی بر معکوس فاصله مسیرهای کوتاه تا گره‌های قابل دسترس تکیه دارد و دسترسی ساختاری را می‌سنجد.\n\nهر معیار نوع متفاوتی از اهمیت را نمایش می‌دهد؛ درجه بالا لزوماً به معنای توان انتشار یا واسطه‌گری نیست.",
-    "method": "نوع گراف و معنای رابطه را مشخص کنید؛ سه معیار را جداگانه محاسبه و رتبه‌بندی‌ها را مقایسه کنید. در گراف‌های گسسته نسخه‌های اصلاح‌شده نزدیکی لازم است. معیارها: رتبه، پایداری زمانی و ارتباط با پیامد واقعی. مقایسه عدد خام معیارها میان شبکه‌های متفاوت می‌تواند گمراه‌کننده باشد."
+    "method": "نوع گراف و معنای رابطه را مشخص کنید؛ سه معیار را جداگانه محاسبه و رتبه‌بندی‌ها را مقایسه کنید. در گراف‌های گسسته نسخه‌های اصلاح‌شده نزدیکی لازم است. معیارها: رتبه، پایداری زمانی و ارتباط با پیامد واقعی. مقایسه عدد خام معیارها میان شبکه‌های متفاوت می‌تواند گمراه‌کننده باشد.",
+    "referenceUrl": "https://www.socialmediamining.info/book/"
   },
   {
     "id": "cn-15",
@@ -189,12 +189,12 @@ export const questions: Question[] = [
     "en": "What is Social Network Analysis and what are its applications?",
     "summary": "تحلیل شبکه اجتماعی ساختار روابط را مطالعه می‌کند، نه اینکه افراد را مشاهده‌هایی مستقل فرض کند. این تحلیل اتصال‌پذیری، مرکزیت، جوامع، مسیرها، انسجام، نقش واسطه‌ای و تحول شبکه را بررسی می‌کند. کاربردها شامل تحلیل افراد اثرگذار، انتشار اطلاعات، تشخیص جامعه، تحلیل همکاری و شناسایی رفتار هماهنگ است.",
     "english": "Social Network Analysis studies relational structures rather than treating actors as independent observations. It examines connectivity, centrality, communities, paths, cohesion, brokerage, and network evolution. Applications include influencer analysis, information diffusion, community detection, collaboration analysis, and coordinated-behavior detection.",
-    "reference": "منبع PDF در دسترس نیست.",
+    "reference": "Zafarani, R., Abbasi, M. A., & Liu, H. (2014). Social Media Mining: An Introduction. Cambridge University Press. فصل‌های ۲، ۳، ۶ و ۷.",
     "quote": "",
     "quote_fa": "نقل‌قول دقیقِ تأییدشده در دسترس نیست.",
-    "status": "نیازمند منبع تکمیلی",
     "explanation": "تحلیل شبکه اجتماعی ساختار روابط را مطالعه می‌کند، نه فقط ویژگی مستقل افراد را. این حوزه مرکزیت، جامعه‌ها، مسیرها، انسجام، نقش واسطه‌ای و تحول شبکه را بررسی می‌کند. کاربردها شامل تحلیل انتشار اطلاعات، همکاری علمی، شناسایی رفتار هماهنگ، بازاریابی شبکه‌ای و مطالعه تاب‌آوری شبکه است.\n\nنتیجه SNA به تعریف درست مرز شبکه و کیفیت داده رابطه‌ای وابسته است. شبکه مشاهده‌شده ممکن است ناقص یا متأثر از سازوکار پلتفرم باشد و همبستگی ساختاری به‌تنهایی رابطه علّی را اثبات نمی‌کند.",
-    "method": "هدف را به پرسش رابطه‌ای تبدیل کنید؛ گراف بسازید؛ معیارها و الگوریتم‌ها را انتخاب کنید؛ نتایج را با خط مبنا مقایسه و در زمینه واقعی تفسیر کنید. معیارها: چگالی، مرکزیت، modularity، طول مسیر، خوشه‌بندی و پایداری زمانی. ملاحظات حریم خصوصی و اخلاق پژوهش ضروری است."
+    "method": "هدف را به پرسش رابطه‌ای تبدیل کنید؛ گراف بسازید؛ معیارها و الگوریتم‌ها را انتخاب کنید؛ نتایج را با خط مبنا مقایسه و در زمینه واقعی تفسیر کنید. معیارها: چگالی، مرکزیت، modularity، طول مسیر، خوشه‌بندی و پایداری زمانی. ملاحظات حریم خصوصی و اخلاق پژوهش ضروری است.",
+    "referenceUrl": "https://www.socialmediamining.info/book/"
   },
   {
     "id": "cn-16",
@@ -202,11 +202,11 @@ export const questions: Question[] = [
     "en": "How can influencers be identified, and why are follower counts insufficient?",
     "summary": "نفوذ چندبعدی است. تعداد دنبال‌کنندگان اندازه مخاطب را نشان می‌دهد، اما الزاماً اعتماد، تعامل، نقش واسطه‌ای یا انتشار واقعی را نمی‌سنجد. معیارهای قابل بررسی شامل درجه، PageRank، بینابینی، آبشارهای بازنشر و دسترسی تعدیل‌شده با تعامل هستند. معیار مناسب به هدف سنجش نفوذ و سازوکار پلتفرم وابسته است.",
     "english": "Influence is multidimensional. Follower count measures audience size but not necessarily trust, engagement, brokerage, or realized diffusion. Candidate measures include degree, PageRank, betweenness, repost cascades, and engagement-adjusted reach. The right metric depends on the influence objective and platform mechanics.",
-    "reference": "Kwak et al. (2010), What Is Twitter, a Social Network or a News Media? WWW '10, pp. 591–600. ACM. DOI: 10.1145/1772690.1772751.",
+    "reference": "Cha, M., Haddadi, H., Benevenuto, F., & Gummadi, K. P. (2010). Measuring User Influence in Twitter: The Million Follower Fallacy. Proceedings of ICWSM 2010, 4(1), 10–17. DOI: 10.1609/icwsm.v4i1.14033.",
     "quote": "“Ranking by retweets differs from the previous two rankings...”",
     "quote_fa": "«رتبه‌بندی بر اساس بازنشر با دو رتبه‌بندی قبلی تفاوت دارد...» (ترجمه غیررسمی)",
-    "status": "منبع مرتبط شناسایی شده",
     "explanation": "تعداد دنبال‌کنندگان فقط اندازه بالقوه مخاطب را نشان می‌دهد، نه نفوذ واقعی. حسابی با دنبال‌کننده زیاد ممکن است تعامل پایین یا مخاطب غیرفعال داشته باشد؛ کاربری کوچک‌تر ممکن است در یک جامعه تخصصی اعتماد بالا و نقش واسطه‌ای مهمی داشته باشد. برای سنجش نفوذ باید هدف را روشن کرد: دامنه انتشار، رسیدن به جوامع مختلف، تعامل یا اثرگذاری تخصصی.\n\nمعیارهایی مانند PageRank، بینابینی، نرخ بازنشر، اندازه آبشار، تعامل معتبر و تنوع مخاطب جنبه‌های متفاوت نفوذ را می‌سنجند.",
-    "method": "هدف نفوذ را مشخص و معیارهای ساختاری و رفتاری را ترکیب کنید؛ تعامل جعلی را تا حد امکان فیلتر کنید؛ نتایج را با کمپین یا انتشار واقعی اعتبارسنجی کنید. معیارها: reach واقعی، engagement معتبر، نرخ بازنشر، اندازه آبشار، تنوع جامعه و هزینه دستیابی. نفوذ وابسته به موضوع و زمان است."
+    "method": "هدف نفوذ را مشخص و معیارهای ساختاری و رفتاری را ترکیب کنید؛ تعامل جعلی را تا حد امکان فیلتر کنید؛ نتایج را با کمپین یا انتشار واقعی اعتبارسنجی کنید. معیارها: reach واقعی، engagement معتبر، نرخ بازنشر، اندازه آبشار، تنوع جامعه و هزینه دستیابی. نفوذ وابسته به موضوع و زمان است.",
+    "referenceUrl": "https://doi.org/10.1609/icwsm.v4i1.14033"
   }
 ];
