@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, Printer } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { findQuestion, findTopicForQuestion } from '../data/topics';
 import Diagram from '../components/Diagram';
 import { useEffect } from 'react';
@@ -65,10 +65,6 @@ export default function Question() {
               <ArrowRight size={16} strokeWidth={1.8} />
               <span>بازگشت به فهرست پرسش‌ها</span>
             </Link>
-            <button className="article-btn article-btn-primary" onClick={() => window.print()}>
-              <Printer size={16} strokeWidth={1.8} />
-              <span>چاپ / ذخیره PDF</span>
-            </button>
           </div>
 
           <figure className="article-figure">
