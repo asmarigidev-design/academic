@@ -1,61 +1,26 @@
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
-import type { MouseEvent } from 'react';
+import { Link, useParams } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import { topics } from '../data/topics';
 import Diagram from '../components/Diagram';
 
 export default function Topic() {
   const { topicId } = useParams();
-  const location = useLocation();
-  const navigate = useNavigate();
   const reducedMotion = useReducedMotion();
-  const routeState = location.state as { revealOrigin?: { x: number; y: number } } | null;
-  const revealOrigin = routeState?.revealOrigin;
   const topic = topics.find((item) => item.id === topicId);
 
   if (!topic) {
     return <main className="notice">مبحث پیدا نشد <Link to="/">بازگشت</Link></main>;
   }
 
-  const openQuestion = (event: MouseEvent<HTMLAnchorElement>, questionId: string) => {
-    if (
-      event.button !== 0 ||
-      event.metaKey ||
-      event.ctrlKey ||
-      event.shiftKey ||
-      event.altKey
-    ) return;
-
-    event.preventDefault();
-    const rect = event.currentTarget.getBoundingClientRect();
-    const headerBottom = document.querySelector('.site-header')?.getBoundingClientRect().bottom ?? 0;
-    navigate(`/question/${questionId}`, {
-      state: {
-        revealOrigin: {
-          x: rect.left + rect.width / 2,
-          y: Math.max(0, rect.top + rect.height / 2 - headerBottom),
-        },
-      },
-    });
-  };
-
-  const revealClip = revealOrigin
-    ? `circle(0px at ${revealOrigin.x}px ${revealOrigin.y}px)`
-    : 'circle(0% at 50% 50%)';
-  const revealOpenClip = revealOrigin
-    ? `circle(150% at ${revealOrigin.x}px ${revealOrigin.y}px)`
-    : 'circle(150% at 50% 50%)';
-
   return (
     <motion.main
       className="themed-page topic-page"
       data-course={topic.courseId}
-      initial={reducedMotion ? false : { clipPath: revealClip, opacity: 0.94 }}
-      animate={{ clipPath: revealOpenClip, opacity: 1 }}
+      initial={reducedMotion ? false : { opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
       transition={reducedMotion
         ? { duration: 0.01 }
-        : { clipPath: { duration: 1.02, ease: [0.76, 0, 0.18, 1] }, opacity: { duration: 0.55 } }}
-      style={{ willChange: reducedMotion ? 'auto' : 'clip-path' }}
+        : { duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
     >
       <section className="hero topic-hero">
         <div className="hero-copy">
@@ -117,7 +82,6 @@ export default function Topic() {
               <Link
                 className="question-card"
                 to={`/question/${question.id}`}
-                onClick={(event) => openQuestion(event, question.id)}
                 aria-label={`مشاهده پاسخ تشریحی سؤال ${index + 1}: ${question.title}`}
               >
                 <article className="card">

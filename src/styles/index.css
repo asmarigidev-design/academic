@@ -2891,18 +2891,11 @@ footer{background:#25232f;color:#f0edf4;padding:28px max(20px,calc((100% - 1200p
    QUESTION EXPERIENCE — CIRCULAR PORTAL, SCROLL REVEALS & PREMIUM ACTIONS
    ========================================================== */
 
-/* Route portals expand from the exact point where the user selected a card. */
+/* Lightweight route entrance is handled with opacity and transform. */
 .topic-page,
 .question-page{
-  clip-path:inset(0);
   isolation:isolate;
   transform:translateZ(0);
-}
-@media(prefers-reduced-motion:no-preference){
-  .topic-page,
-  .question-page{
-    will-change:clip-path;
-  }
 }
 
 /* Scroll reveal is driven by Framer Motion, not a one-time page-load animation. */

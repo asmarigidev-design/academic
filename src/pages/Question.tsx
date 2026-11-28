@@ -1,4 +1,4 @@
-import { Link, useLocation, useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, Printer } from 'lucide-react';
 import { findQuestion, findTopicForQuestion } from '../data/topics';
@@ -21,16 +21,7 @@ function RichText({ value }: { value: string }) {
 
 export default function Question() {
   const { id = '' } = useParams();
-  const location = useLocation();
   const reducedMotion = useReducedMotion();
-  const routeState = location.state as { revealOrigin?: { x: number; y: number } } | null;
-  const revealOrigin = routeState?.revealOrigin;
-  const revealClip = revealOrigin
-    ? `circle(0px at ${revealOrigin.x}px ${revealOrigin.y}px)`
-    : 'circle(0% at 50% 50%)';
-  const revealOpenClip = revealOrigin
-    ? `circle(150% at ${revealOrigin.x}px ${revealOrigin.y}px)`
-    : 'circle(150% at 50% 50%)';
   const question = findQuestion(id);
   const topic = findTopicForQuestion(id);
 
@@ -50,12 +41,11 @@ export default function Question() {
     <motion.div
       className="themed-page question-page"
       data-course={topic.courseId}
-      initial={reducedMotion ? false : { clipPath: revealClip, opacity: 0.94 }}
-      animate={{ clipPath: revealOpenClip, opacity: 1 }}
+      initial={reducedMotion ? false : { opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
       transition={reducedMotion
         ? { duration: 0.01 }
-        : { clipPath: { duration: 1.02, ease: [0.76, 0, 0.18, 1] }, opacity: { duration: 0.55 } }}
-      style={{ willChange: reducedMotion ? 'auto' : 'clip-path' }}
+        : { duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
     >
       <section className="article-head">
         <small>
