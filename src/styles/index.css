@@ -3240,3 +3240,44 @@ footer{background:#25232f;color:#f0edf4;padding:28px max(20px,calc((100% - 1200p
     filter:none;
   }
 }
+
+
+/* Added navigation controls: return from course details to the home page,
+   and from every session page to its parent course without changing content. */
+.detail-home-button{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin:0 0 20px;
+  padding:9px 14px;
+  border:1px solid var(--library-rule);
+  border-radius:10px;
+  color:var(--library-ink);
+  background:color-mix(in srgb,var(--detail-accent,var(--library-blue)) 7%,var(--library-sheet));
+  font:700 11px Vazirmatn,Arial,sans-serif;
+  cursor:pointer;
+  transition:background .2s,border-color .2s,transform .2s;
+}
+.detail-home-button:hover{
+  border-color:var(--detail-accent,var(--library-blue));
+  background:color-mix(in srgb,var(--detail-accent,var(--library-blue)) 15%,var(--library-sheet));
+  transform:translateY(-1px);
+}
+.detail-home-button:focus-visible{
+  outline:2px solid var(--detail-accent,var(--library-blue));
+  outline-offset:3px;
+}
+.topic-back-course:focus-visible{
+  outline:2px solid var(--course-accent,#2948a2);
+  outline-offset:3px;
+}
+.topic-page .topic-back-course{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin-top:15px;
+}
+@media(max-width:650px){
+  .detail-home-button{margin-bottom:15px;padding:8px 11px;font-size:10px}
+  .topic-page .topic-back-course{margin-top:12px}
+}

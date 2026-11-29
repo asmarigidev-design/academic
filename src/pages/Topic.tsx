@@ -30,6 +30,13 @@ export default function Topic() {
           <div className="stats">
             <b>{String(topic.count).padStart(2, '0')}<small>پرسش تخصصی</small></b>
           </div>
+          <Link
+            className="start topic-back-course"
+            to={`/course/${topic.courseId}`}
+            aria-label="بازگشت به درس و فهرست جلسات"
+          >
+            بازگشت به درس
+          </Link>
         </div>
         <div className="hero-graphic">
           <div className="orbit" />

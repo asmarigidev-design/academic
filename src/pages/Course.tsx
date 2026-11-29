@@ -53,7 +53,7 @@ export default function Course() {
             <b>{toPersianNumber(sessions.length)}<small>جلسه آموزشی</small></b>
             <b>{toPersianNumber(questionCount)}<small>پرسش تخصصی</small></b>
           </div>
-          <Link className="start" to="/">بازگشت به فهرست درس‌ها</Link>
+          <Link className="start" to="/">بازگشت به صفحه اصلی</Link>
         </div>
       </section>
 

@@ -293,29 +293,18 @@ export default function Layout() {
         <div className="header-credits" aria-label="مشخصات پژوهش">
           <div className="header-credit">
             <span>تهیه و تدوین</span>
-<<<<<<< HEAD
+
             <strong>اسماریگی</strong>
-=======
-            <strong>... </strong>
->>>>>>> 0bcdf4e (Update UI)
           </div>
 
           <div className="header-credit">
             <span>استاد</span>
-<<<<<<< HEAD
             <strong>دکتر بهزاد دهواری</strong>
-=======
-            <strong>... </strong>
->>>>>>> 0bcdf4e (Update UI)
           </div>
 
           <div className="header-credit">
             <span>دانشگاه</span>
-<<<<<<< HEAD
-            <strong>آزاداسلامی</strong>
-=======
-            <strong>... </strong>
->>>>>>> 0bcdf4e (Update UI)
+            <strong>آزاد اسلامی</strong>
           </div>
         </div>
 

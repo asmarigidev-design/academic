@@ -406,6 +406,15 @@ export default function Home() {
 
             <div className="detail-layout">
               <div className="detail-copy">
+                <button
+                  type="button"
+                  className="detail-home-button"
+                  onClick={() => setDetailOpen(false)}
+                  aria-label="بازگشت به صفحه اصلی"
+                >
+                  <ArrowLeft size={15} />
+                  <span>بازگشت به صفحه اصلی</span>
+                </button>
                 <motion.div
                   initial={reducedMotion ? false : { y: 22, clipPath: 'inset(0 0 100% 0)' }}
                   animate={{ y: 0, clipPath: 'inset(0 0 0% 0)' }}
