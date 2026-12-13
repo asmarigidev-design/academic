@@ -8,6 +8,7 @@ import {
   Network,
   Search,
   X,
+  Home as HomeIcon,
   Layers,
 } from 'lucide-react';
 import type { CSSProperties, MouseEvent } from 'react';
@@ -58,9 +59,9 @@ const courseVisuals: Record<string, {
 };
 
 const displayTitles: Record<string, string> = {
-  cps: 'رایانافیزیکی',
+  cps: 'سامانه‌های سایبرفیزیکی',
   'research-methods': 'روش تحقیق',
-  'big-data': 'کلان‌داده',
+  'big-data': 'تحلیل کلان داده‌ها',
   'social-networks': 'شبکه‌های اجتماعی',
 };
 
@@ -226,7 +227,7 @@ export default function Home() {
           <span>ACADEMIC REFERENCE / RESEARCH COLLECTION</span>
         </div>
         <h1>مرجع تخصصی <em>مطالعات مهندسی نرم‌افزار</em></h1>
-        <p>مجموعه‌ای منسجم از مباحث رایانافیزیکی، روش تحقیق، کلان‌داده و شبکه‌های اجتماعی؛ همراه با جلسات آموزشی، پرسش‌های تخصصی و پاسخ‌های مستند.</p>
+        <p>مجموعه‌ای منسجم از مباحث سامانه‌های سایبرفیزیکی، روش تحقیق، تحلیل کلان داده‌ها و شبکه‌های اجتماعی؛ همراه با جلسات آموزشی، پرسش‌های تخصصی و پاسخ‌های مستند.</p>
       </section>
 
       <nav className="library-course-tabs" aria-label="انتخاب درس">
@@ -426,9 +427,21 @@ export default function Home() {
                   <p className="detail-description">{activeCourse.description}</p>
                 </motion.div>
 
-                <div className="detail-stat-row">
-                  <div><b>{toFa(activeSessions.length)}</b><span>جلسه آموزشی</span></div>
-                  <div><b>{toFa(activeQuestionCount)}</b><span>پرسش تخصصی</span></div>
+                <div className="detail-stats-actions">
+                  <div className="detail-stat-row">
+                    <div><b>{toFa(activeSessions.length)}</b><span>جلسه آموزشی</span></div>
+                    <div><b>{toFa(activeQuestionCount)}</b><span>پرسش تخصصی</span></div>
+                  </div>
+                  <button
+                    type="button"
+                    className="detail-home-stats-button"
+                    onClick={() => setDetailOpen(false)}
+                    aria-label="بازگشت به صفحه اصلی"
+                    title="بازگشت به صفحه اصلی"
+                  >
+                    <HomeIcon size={16} strokeWidth={1.8} />
+                    <span>بازگشت به صفحه اصلی</span>
+                  </button>
                 </div>
 
                 <section className="detail-sessions">

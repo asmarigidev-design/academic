@@ -3242,8 +3242,92 @@ footer{background:#25232f;color:#f0edf4;padding:28px max(20px,calc((100% - 1200p
 }
 
 
-/* Added navigation controls: return from course details to the home page,
-   and from every session page to its parent course without changing content. */
+/* Back navigation — uses the original site's burgundy / glass button language. */
+.page-back-row{max-width:1200px;margin:16px auto 0;padding:0 20px;display:flex;justify-content:flex-start;direction:rtl}
+.page-back-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:43px;padding:0 16px;border:1px solid color-mix(in srgb,var(--a) 38%,var(--line));border-radius:13px;background:linear-gradient(145deg,var(--a),var(--c));color:#fff;font:700 12px Vazirmatn,Tahoma,sans-serif;cursor:pointer;box-shadow:0 8px 20px color-mix(in srgb,var(--a) 18%,transparent),inset 0 1px 0 rgba(255,255,255,.16);transition:transform .28s ease,box-shadow .3s ease,border-color .3s ease}
+.page-back-btn:hover{transform:translateY(-2px);box-shadow:0 13px 26px color-mix(in srgb,var(--a) 24%,transparent),inset 0 1px 0 rgba(255,255,255,.2)}
+.page-back-btn:active{transform:translateY(0) scale(.985)}
+.page-back-btn:focus-visible{outline:2px solid var(--a);outline-offset:4px}
+@media(max-width:650px){.page-back-row{margin-top:12px;padding:0 13px}.page-back-btn{min-height:40px;padding:0 12px;font-size:11px}}
+
+
+.article-notes-box{border-color:color-mix(in srgb,var(--c) 28%,var(--line))}
+.session-diagram-frame .diagram-svg{overflow:visible}
+.session-diagram-frame .diagram-node-label{font-family:Vazirmatn,Tahoma,sans-serif;font-size:12px;font-weight:800;fill:var(--ink)}
+.session-diagram-frame .diagram-node-sub{font-family:Inter,Vazirmatn,Tahoma,sans-serif;font-size:9px;fill:var(--muted)}
+.session-diagram-frame .diagram-section-label{font-family:Vazirmatn,Tahoma,sans-serif;font-size:10px;font-weight:800;fill:var(--ink)}
+.session-diagram-frame .diagram-note{font-family:Vazirmatn,Tahoma,sans-serif;font-size:9px;fill:var(--muted)}
+.session-diagram-frame .diagram-tag{font-family:Inter,Vazirmatn,Tahoma,sans-serif;font-size:9px;fill:var(--ink)}
+
+
+
+
+
+
+/* Home navigation sits beside the course session/question statistics. */
+.course-detail-sheet .detail-stats-actions{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  margin:25px 0 29px;
+}
+.course-detail-sheet .detail-stats-actions .detail-stat-row{
+  flex:1 1 auto;
+  min-width:0;
+  margin:0;
+}
+.detail-home-stats-button{
+  flex:0 0 auto;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  min-height:44px;
+  padding:0 17px;
+  border:1px solid color-mix(in srgb,var(--detail-accent,var(--library-blue)) 48%,var(--library-rule));
+  border-radius:13px;
+  color:var(--library-ink);
+  background:linear-gradient(145deg,rgba(149,146,156,.17),rgba(70,40,49,.24));
+  box-shadow:inset 0 1px 0 rgba(226,221,227,.13),0 8px 22px rgba(15,4,6,.10);
+  font:700 11px Vazirmatn,Tahoma,sans-serif;
+  white-space:nowrap;
+  cursor:pointer;
+  transition:transform .28s ease,box-shadow .28s ease,background .28s ease;
+}
+.detail-home-stats-button svg{flex:0 0 auto}
+.detail-home-stats-button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 13px 26px color-mix(in srgb,var(--detail-accent,var(--library-blue)) 22%,transparent);
+}
+.detail-home-stats-button:focus-visible{
+  outline:2px solid var(--detail-accent,var(--library-blue));
+  outline-offset:3px;
+}
+:root:not([data-theme="dark"]) .detail-home-stats-button{
+  color:#462831;
+  background:linear-gradient(145deg,rgba(226,221,227,.82),rgba(164,149,160,.64));
+}
+@media(max-width:650px){
+  .course-detail-sheet .detail-stats-actions{
+    align-items:stretch;
+    flex-direction:column;
+    gap:12px;
+    margin:17px 0 21px;
+  }
+  .course-detail-sheet .detail-stats-actions .detail-stat-row{
+    width:100%;
+  }
+  .detail-home-stats-button{
+    align-self:flex-start;
+    min-height:40px;
+    padding:0 13px;
+    font-size:10px;
+  }
+}
+
+
+/* Navigation styles retained from the GitHub version. */
 .detail-home-button{
   display:inline-flex;
   align-items:center;
@@ -3263,12 +3347,9 @@ footer{background:#25232f;color:#f0edf4;padding:28px max(20px,calc((100% - 1200p
   background:color-mix(in srgb,var(--detail-accent,var(--library-blue)) 15%,var(--library-sheet));
   transform:translateY(-1px);
 }
-.detail-home-button:focus-visible{
+.detail-home-button:focus-visible,
+.topic-page .topic-back-course:focus-visible{
   outline:2px solid var(--detail-accent,var(--library-blue));
-  outline-offset:3px;
-}
-.topic-back-course:focus-visible{
-  outline:2px solid var(--course-accent,#2948a2);
   outline-offset:3px;
 }
 .topic-page .topic-back-course{

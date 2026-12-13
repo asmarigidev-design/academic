@@ -10,6 +10,7 @@ export interface Question {
   quote_fa: string;
   explanation: string;
   method: string;
+  notes?: string;
 }
 
 export interface Topic {

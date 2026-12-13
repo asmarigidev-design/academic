@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import { topics } from '../data/topics';
 import Diagram from '../components/Diagram';
+import BackButton from '../components/BackButton';
 
 export default function Topic() {
   const { topicId } = useParams();
@@ -22,6 +23,9 @@ export default function Topic() {
         ? { duration: 0.01 }
         : { duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
     >
+      <div className="page-back-row">
+        <BackButton fallbackTo={`/course/${topic.courseId}`} label="بازگشت به فهرست جلسات" />
+      </div>
       <section className="hero topic-hero">
         <div className="hero-copy">
           <label>SESSION / {topic.sessionLabel.toUpperCase()}</label>

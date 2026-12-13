@@ -2,6 +2,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import type { MouseEvent } from 'react';
 import { courses, getCourseSessions } from '../data/courses';
 import { topics } from '../data/topics';
+import BackButton from '../components/BackButton';
 
 const toPersianNumber = (value: number) => String(value).replace(/[0-9]/g, (digit) => '۰۱۲۳۴۵۶۷۸۹'[Number(digit)]);
 
@@ -41,6 +42,7 @@ export default function Course() {
 
   return (
     <main className="themed-page course-page" data-course={course.id}>
+      <div className="page-back-row"><BackButton fallbackTo="/" label="بازگشت به فهرست درس‌ها" /></div>
       <section className="hero course-hero">
         <div className="hero-copy">
           <div className="hero-kicker">

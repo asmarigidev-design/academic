@@ -1,5 +1,6 @@
 import { useId, type ReactNode } from 'react';
 import type { Question } from '../types/content';
+import SessionDiagram, { hasSessionDiagram } from './SessionDiagram';
 
 type Tone = 'a' | 'b' | 'c';
 type DiagramNode = { label: string; sub?: string; tone?: Tone; detail?: string };
@@ -670,6 +671,7 @@ const renderers: Record<string, (marker: string) => ReactNode> = {
 export default function Diagram({ question }: { question: Question }) {
   const rawId = useId();
   const marker = `diagram-arrow-${rawId.replace(/[^a-zA-Z0-9_-]/g, '')}`;
+  if (hasSessionDiagram(question.id)) return <SessionDiagram questionId={question.id} />;
   const renderer = renderers[question.id];
   const hasAdditional = Boolean(additionalDiagrams[question.id]);
   return <figure className="diagram-frame">
@@ -693,9 +695,11 @@ export default function Diagram({ question }: { question: Question }) {
       <text x="22" y="25" className="diagram-eyebrow">ACADEMIC VISUAL</text>
       <text x="738" y="27" textAnchor="end" className="diagram-heading">{question.id.toUpperCase()} · مدل مفهومی</text>
       <line x1="22" y1="39" x2="738" y2="39" stroke="var(--line)" />
-      {renderer ? renderer(marker) : hasAdditional ? <AdditionalDiagram questionId={question.id} marker={marker} /> : <Flow marker={marker} nodes={[
-        { label: 'ورودی', sub: 'Input', tone: 'a' }, { label: 'پردازش', sub: 'Process', tone: 'b' }, { label: 'خروجی', sub: 'Output', tone: 'c' },
-      ]} />}
+      {renderer ? renderer(marker) : hasAdditional ? <AdditionalDiagram questionId={question.id} marker={marker} /> : (
+        <text x="380" y="140" textAnchor="middle" className="diagram-note">
+          برای این پرسش هنوز نمودار اختصاصی تعریف نشده است.
+        </text>
+      )}
     </svg>
     <figcaption>{question.title} <span>/ Scientific concept diagram</span></figcaption>
   </figure>;

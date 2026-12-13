@@ -299,7 +299,7 @@ export default function Layout() {
 
           <div className="header-credit">
             <span>استاد</span>
-            <strong>دکتر بهزاد دهواری</strong>
+            <strong>دکتر بهزاد دهواری  </strong>
           </div>
 
           <div className="header-credit">
@@ -329,7 +329,7 @@ export default function Layout() {
             <div>
               <b>ACADEMIC REFERENCE</b>
               <p>
-                مرجع علمی و پژوهشی · رایانافیزیکی، روش تحقیق، کلان‌داده و شبکه‌های اجتماعی
+                مرجع علمی و پژوهشی · سامانه‌های سایبرفیزیکی، روش تحقیق، تحلیل کلان داده‌ها و شبکه‌های اجتماعی
               </p>
             </div>
           </div>

@@ -1,0 +1,1 @@
+برای تعبیه دقیق فونت Vazirmatn در PDF تولیدشده با اسکریپت Python، فایل `Vazirmatn-Regular.ttf` را در همین پوشه قرار دهید. اسکریپت `scripts/generate_pdf.py` در صورت وجود این فایل، آن را با `@font-face` در PDF تعبیه می‌کند؛ در غیر این صورت از Noto Sans Arabic نصب‌شده روی سیستم استفاده می‌کند. در نسخه وب، فونت Vazirmatn از Google Fonts بارگذاری می‌شود.

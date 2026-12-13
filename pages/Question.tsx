@@ -1,8 +1,8 @@
 import { Link, useParams } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
 import { findQuestion, findTopicForQuestion } from '../data/topics';
 import Diagram from '../components/Diagram';
+import BackButton from '../components/BackButton';
 import { useEffect } from 'react';
 
 function RichText({ value }: { value: string }) {
@@ -37,6 +37,8 @@ export default function Question() {
     return <main className="notice">پرسش پیدا نشد <Link to="/">بازگشت</Link></main>;
   }
 
+  const isDirectPdf = /\.pdf(?:[?#]|$)|\/pdf(?:[?#]|$)|type=pdf/i.test(question.referenceUrl || '');
+
   return (
     <motion.div
       className="themed-page question-page"
@@ -55,16 +57,13 @@ export default function Question() {
           پاسخ تشریحی / {id.toUpperCase()}
         </small>
         <h1>{question.title}</h1>
-        <div className="en" dir="ltr">{question.en}</div>
+        {question.en && <div className="en" dir="ltr">{question.en}</div>}
       </section>
 
       <main className="article-wrap">
         <article className="article-paper">
           <div className="article-tools">
-            <Link className="article-btn article-btn-secondary" to={`/topic/${topic.id}`}>
-              <ArrowRight size={16} strokeWidth={1.8} />
-              <span>بازگشت به فهرست پرسش‌ها</span>
-            </Link>
+            <BackButton fallbackTo={`/topic/${topic.id}`} label="بازگشت به فهرست پرسش‌ها" className="article-btn article-btn-secondary" />
           </div>
 
           <figure className="article-figure">
@@ -81,27 +80,35 @@ export default function Question() {
             <RichText value={question.explanation || question.summary} />
           </section>
 
-          <div className="article-grid">
-            <section className="article-box">
-              <h3>روش تحلیل و پیاده‌سازی</h3>
-              <RichText value={question.method || 'روش تحلیل و پیاده‌سازی باید بر اساس مسئله، کیفیت داده و معیارهای ارزیابی انتخاب شود.'} />
-            </section>
-            <section className="article-box">
-              <h3>پاسخ انگلیسی</h3>
-              <p dir="ltr" className="english-answer">{question.english}</p>
-            </section>
-            <section className="article-box">
-              <h3>ملاحظات و محدودیت‌ها</h3>
-              <p>تفسیر نتایج باید با توجه به فرض‌های روش، کیفیت داده، زمینه کاربرد، محدودیت‌های اجرایی و معیارهای ارزیابی انجام شود. از تعمیم نتیجه خارج از دامنه شواهد خودداری کنید.</p>
-            </section>
-          </div>
+          {(question.method || question.english || question.notes) && (
+            <div className="article-grid">
+              {question.method && (
+                <section className="article-box">
+                  <h3>روش تحلیل و پیاده‌سازی</h3>
+                  <RichText value={question.method} />
+                </section>
+              )}
+              {question.notes && (
+                <section className="article-box article-notes-box">
+                  <h3>ملاحظات و محدودیت‌های فنی</h3>
+                  <RichText value={question.notes} />
+                </section>
+              )}
+              {question.english && (
+                <section className="article-box">
+                  <h3>پاسخ انگلیسی</h3>
+                  <p dir="ltr" className="english-answer">{question.english}</p>
+                </section>
+              )}
+            </div>
+          )}
 
           <section className="article-section">
             <h2>منابع علمی و مستندات</h2>
             <div className="article-ref">{question.reference}</div>
             {question.referenceUrl && (
               <p className="reference-link">
-                <a href={question.referenceUrl} target="_blank" rel="noreferrer">مشاهده منبع اصلی و اطلاعات کتاب‌شناختی ↗</a>
+                <a href={question.referenceUrl} target="_blank" rel="noreferrer">{isDirectPdf ? 'دریافت مستقیم فایل PDF منبع' : 'مشاهده منبع علمی'} ↗</a>
               </p>
             )}
             {question.quote && (
